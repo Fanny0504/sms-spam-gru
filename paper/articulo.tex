@@ -1,0 +1,355 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{hyperref}
+\usepackage{xurl}
+\renewcommand\UrlFont{\color{blue}\rmfamily}
+% \input normal no funciona dentro de tabular; se usa la primitiva de TeX
+\makeatletter\newcommand{\tabla}[1]{\@@input #1 }\makeatother
+
+\begin{document}
+
+\title{Filtrado de SMS no deseados con una red recurrente bidireccional:
+comparación controlada con TF-IDF y regresión logística}
+\titlerunning{Filtrado de SMS no deseados con BiGRU}
+
+% TODO equipo: completar nombres y correos de los tres integrantes
+\author{Estefanny Sanluis Carcaño \and Integrante 2 \and Integrante 3}
+\authorrunning{E. Sanluis Carcaño et al.}
+\institute{Unidad Profesional Interdisciplinaria de Ingeniería Campus Tlaxcala (UPIIT),\\
+Instituto Politécnico Nacional, Tlaxcala, México\\
+\email{correo1@alumno.ipn.mx, correo2@alumno.ipn.mx, correo3@alumno.ipn.mx}}
+
+\maketitle
+
+\begin{abstract}
+Los mensajes SMS no deseados (\emph{spam}) son molestos y sirven de vehículo para fraudes como el
+\emph{smishing}. Se pregunta si una red neuronal recurrente aporta una mejora medible sobre un clasificador
+lineal clásico cuando ambos se evalúan con el mismo protocolo. Se usa la colección pública UCI SMS Spam
+Collection (5\,574 mensajes en inglés, 13.4\,\% spam), de la que se eliminaron 415 mensajes repetidos antes de
+particionar para evitar fuga de información. Se compara una red GRU bidireccional con agregación máxima y media
+(337\,mil parámetros) contra TF-IDF de uni- y bigramas con regresión logística; los hiperparámetros se eligieron
+en validación y el conjunto de prueba se usó una sola vez. Sobre cinco semillas, la BiGRU obtuvo un área bajo la
+curva precisión-exhaustividad (PR-AUC) de $0.987 \pm 0.004$ frente a $0.983$ de la línea base, y una exhaustividad
+de spam de $0.94 \pm 0.02$ frente a $0.91$. La diferencia en PR-AUC es del orden de la variabilidad entre
+semillas y su intervalo de confianza bootstrap al 95\,\% incluye el cero, por lo que la hipótesis de una mejora de
+al menos 0.01 no se confirma. Un experimento adicional muestra que no deduplicar infla las métricas de ambos
+modelos. Se concluye que, con este volumen de datos, la red neuronal no justifica su costo frente a la línea base
+salvo que se priorice la exhaustividad.
+\keywords{Detección de spam \and SMS \and Redes recurrentes \and GRU \and Fuga de información \and Reproducibilidad}
+\end{abstract}
+
+%=====================================================================
+\section{Introducción}
+El servicio de mensajes cortos (SMS) sigue siendo un canal masivo de comunicación y, por lo mismo, un blanco
+para mensajes publicitarios no solicitados y para \emph{smishing}, es decir, fraudes que buscan que el usuario
+llame a un número de tarificación especial, abra un enlace o entregue datos personales \cite{delany2012,ghourabi2020}.
+El usuario del sistema es el suscriptor de telefonía móvil o el operador que filtra en su red; la decisión que el
+sistema apoya es si un mensaje entrante se entrega a la bandeja principal o se aparta. Los dos errores tienen
+costos distintos: un falso positivo esconde un mensaje legítimo, que puede ser importante (un código, una cita
+médica), y un falso negativo expone al usuario a un posible fraude.
+
+Los SMS son textos muy cortos, con abreviaturas, números y ortografía informal, lo que dificulta a los filtros
+basados en contenido \cite{almeida2011}. Las redes recurrentes procesan el texto como secuencia y aprenden
+representaciones densas de las palabras, por lo que en principio pueden captar patrones de orden (\emph{``call
+now on <num>''}) y relaciones no lineales que un modelo de bolsa de palabras ignora \cite{cho2014,aggarwal2018}.
+La literatura reporta exactitudes superiores al 98\,\% con redes profundas \cite{roy2020,ghourabi2020,liu2021},
+pero rara vez compara contra una línea base fuerte con el mismo protocolo, reporta variabilidad entre semillas o
+controla los mensajes duplicados del corpus.
+
+\textbf{Pregunta e hipótesis.} \emph{Con unos 3\,600 mensajes de entrenamiento, ¿una GRU bidireccional mejora en al
+menos 0.01 el PR-AUC de prueba respecto de TF-IDF con regresión logística, con una diferencia mayor que la
+variabilidad entre semillas?} El objetivo es responder esta pregunta con un protocolo reproducible y sin fuga.
+
+\textbf{Contribuciones.} (i) Una comparación controlada de BiGRU contra TF-IDF con regresión logística con la misma
+partición, selección de hiperparámetros en validación, cinco semillas e intervalo bootstrap; (ii) dos ablaciones
+(arquitectura y tamaño de datos) y un experimento que cuantifica el efecto de los duplicados en las métricas;
+(iii) un análisis de errores que muestra que ambos modelos fallan en mensajes distintos; y (iv) un repositorio
+que regenera todas las tablas y figuras con un solo comando, siguiendo las recomendaciones de reproducibilidad
+de Pineau et al.~\cite{pineau2021}.
+
+%=====================================================================
+\section{Trabajos relacionados}
+\label{sec:relacionados}
+Almeida et al.~\cite{almeida2011} publicaron la colección usada aquí y compararon trece clasificadores
+clásicos sobre bolsa de palabras; una SVM lineal obtuvo la mejor exactitud (97.6\,\%), con lo que se estableció la
+referencia del corpus. Delany et al.~\cite{delany2012} revisaron métodos de filtrado de SMS, analizaron la
+recolección de datos y propusieron resultados de referencia con métodos basados en contenido; señalan la escasez
+de corpus públicos como un obstáculo para comparar métodos. Jain et al.~\cite{jain2019} enriquecieron las
+palabras con información semántica (word2vec, WordNet y ConceptNet) como entrada de una LSTM y reportaron que
+supera a métodos tradicionales en exactitud y medida F. Roy et al.~\cite{roy2020} entrenaron CNN y LSTM sobre la
+misma colección de 5\,574 mensajes y alcanzaron 99.44\,\% de exactitud. Ghourabi et al.~\cite{ghourabi2020}
+combinaron CNN y LSTM para mensajes en árabe e inglés y obtuvieron 98.37\,\% de exactitud, superior a varios
+clasificadores clásicos. Liu et al.~\cite{liu2021} adaptaron un Transformer y reportaron 98.92\,\% de exactitud
+y F1 de 0.961 en la colección de UCI.
+
+En conjunto, el enfoque evolucionó de modelos lineales sobre bolsas de palabras a redes convolucionales,
+recurrentes y de atención, siempre sobre el mismo corpus o variantes, y casi siempre con la exactitud como métrica
+principal. Con 13\,\% de spam, la exactitud de un clasificador trivial ya es 87\,\%, así que esa métrica oculta
+diferencias en la clase minoritaria \cite{saito2015}. Además, en los trabajos revisados no encontramos que se
+eliminen los cientos de mensajes repetidos del corpus antes de particionar, ni que se reporte media y desviación
+estándar sobre varias semillas, dos fuentes conocidas de resultados optimistas \cite{kapoor2023}. Este trabajo aborda ese hueco: no propone una arquitectura
+nueva, sino una medición cuidadosa de cuánto aporta una red recurrente frente a una línea base fuerte.
+
+%=====================================================================
+\section{Metodología}
+\label{sec:metodo}
+La Fig.~\ref{fig:sistema} resume el sistema. Ambos modelos reciben el texto crudo y producen la probabilidad de
+spam; el umbral de decisión de cada modelo se elige en validación maximizando el F1 macro.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[node distance=3mm and 4mm, every node/.style={font=\scriptsize},
+  b/.style={draw, rounded corners=2pt, align=center, minimum height=7mm, inner sep=2pt},
+  a/.style={-{Latex[length=1.5mm]}}]
+\node[b] (in) {SMS\\crudo};
+\node[b, right=of in] (tok) {Normalización\\\texttt{<num>}, \texttt{<url>}\\tokens ($\le$64)};
+\node[b, right=of tok] (emb) {Embedding\\$2\,927\times64$};
+\node[b, right=of emb] (gru) {GRU bidireccional\\$2\times128$};
+\node[b, right=of gru] (pool) {Máx.\,+\,media\\(512)};
+\node[b, right=of pool] (out) {Dropout 0.3\\Lineal $\to\sigma$};
+\node[b, below=6mm of emb, xshift=8mm] (tfidf) {TF-IDF 1--2 gramas\\(38\,327 rasgos)};
+\node[b, right=of tfidf] (lr) {Regresión logística\\$C=100$, pesos por clase};
+\node[b, right=12mm of lr] (thr) {Umbral elegido\\en validación};
+\draw[a] (in) -- (tok); \draw[a] (tok) -- (emb); \draw[a] (emb) -- (gru); \draw[a] (gru) -- (pool); \draw[a] (pool) -- (out);
+\draw[a] (in) |- (tfidf); \draw[a] (tfidf) -- (lr); \draw[a] (lr) -- (thr); \draw[a] (out) |- (thr);
+\end{tikzpicture}}
+\caption{Sistema. Arriba, el modelo propuesto (BiGRU); abajo, la línea base. Ambos usan la misma partición,
+la misma selección de umbral y las mismas métricas.}
+\label{fig:sistema}
+\end{figure}
+
+\textbf{Modelo propuesto.} El texto se pasa a minúsculas, los enlaces se sustituyen por \texttt{<url>} y las
+secuencias de dígitos por \texttt{<num>}; se conservan letras y los símbolos \texttt{!}, \texttt{?} y de
+moneda, que son indicios frecuentes de spam. Se truncan los mensajes a 64 tokens (sólo 0.5\,\% de los mensajes
+de entrenamiento son más largos). El vocabulario, construido sólo con entrenamiento, contiene las 2\,925 palabras
+con frecuencia $\ge 2$ más los símbolos de relleno y desconocido. La red consta de una capa de
+\emph{embedding} de 64 dimensiones, una GRU \cite{cho2014} bidireccional \cite{schuster1997} de 128 unidades por
+dirección, una agregación que concatena el máximo y la media de los estados ocultos sobre los tokens válidos
+(512 valores), \emph{dropout} de 0.3 y una capa lineal con salida sigmoide (Tabla~\ref{tab:capas}). La GRU se
+eligió frente a la LSTM porque tiene menos parámetros con desempeño similar en secuencias cortas, y frente a una
+CNN 1D porque modela dependencias de orden sin fijar el tamaño de la ventana; la variante bidireccional permite que
+cada posición vea el contexto completo del mensaje, que es corto. La agregación máximo\,+\,media evita depender
+sólo del último estado, que en mensajes con relleno puede olvidar los primeros tokens.
+
+\begin{table}[t]
+\centering
+\caption{Capas de la BiGRU y número de parámetros entrenables.}
+\label{tab:capas}
+\begin{tabular}{llr}
+\toprule
+Capa & Salida & Parámetros \\
+\midrule
+Embedding ($2\,927 \times 64$) & $64 \times 64$ & 187\,328 \\
+GRU bidireccional (128 por dirección) & $64 \times 256$ & 148\,992 \\
+Agregación máximo + media & 512 & 0 \\
+Dropout ($p=0.3$) + lineal & 1 & 513 \\
+\midrule
+Total & & 336\,833 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Pérdida y optimización.} Se usa entropía cruzada binaria sobre los \emph{logits}
+(\texttt{BCEWithLogitsLoss}) con peso de la clase positiva igual a la razón ham/spam de entrenamiento (7.04),
+para compensar el desbalance. El optimizador es Adam \cite{kingma2015} con tasa de aprendizaje $3\times10^{-3}$,
+decaimiento de pesos $10^{-5}$, lotes de 64, recorte de la norma del gradiente a 1 y como máximo 20 épocas, con
+paro temprano (paciencia 4) según el PR-AUC de validación; se conserva el mejor estado.
+
+\textbf{Línea base.} TF-IDF de unigramas y bigramas de palabras con frecuencia sublineal, seguido de una
+regresión logística con pesos de clase balanceados \cite{pedregosa2011}. Es la familia de modelos lineales sobre
+bolsa de palabras que obtuvo los mejores resultados en el trabajo original del corpus \cite{almeida2011}. El
+vectorizador se ajusta dentro del \emph{pipeline}, es decir, sólo con entrenamiento.
+
+\textbf{Selección de hiperparámetros.} Sobre validación y con la semilla 0, se exploró
+$C\in\{0.1,1,10,100\}$ para la línea base y una rejilla de 12 combinaciones para la BiGRU
+(unidades $\in\{32,64,128\}$, \emph{dropout} $\in\{0.3,0.5\}$, tasa $\in\{10^{-3},3\times10^{-3}\}$). Se eligieron
+$C=100$ y (128, 0.3, $3\times10^{-3}$), con PR-AUC de validación de 0.985 y 0.984, respectivamente.
+
+%=====================================================================
+\section{Datos y configuración experimental}
+\label{sec:datos}
+\textbf{Datos.} UCI SMS Spam Collection v.1 \cite{almeida2011}: 5\,574 mensajes en inglés etiquetados como
+\emph{ham} (4\,827) o \emph{spam} (747), de distribución libre para investigación con atribución a sus autores.
+Se descarga de una copia pública y se verifica su huella SHA-256 en el script de descarga.
+
+\textbf{Fuga de información y partición.} El corpus tiene 403 textos repetidos de forma exacta y 415 tras pasar a
+minúsculas y colapsar espacios, sin etiquetas contradictorias. Si se parte al azar sin deduplicar, el mismo
+mensaje queda en entrenamiento y en prueba y el modelo es evaluado parcialmente con datos que ya vio. Por ello se
+conserva un solo ejemplar de cada texto normalizado (5\,159 mensajes) y \emph{después} se hace una partición
+estratificada 70/15/15 con semilla fija: 3\,611 mensajes de entrenamiento, 774 de validación y 774 de prueba, con
+12.4\,\% de spam en cada una. El script verifica que ningún texto de validación o prueba aparezca en
+entrenamiento. Todo lo que se ajusta a los datos (vocabulario, TF-IDF, peso de clase y umbral) se calcula sólo con
+entrenamiento o validación. El conjunto de prueba se evaluó una sola vez, con la configuración final.
+
+\textbf{Métricas.} La métrica principal es el PR-AUC (precisión promedio) de la clase spam, porque resume la
+compensación entre los dos tipos de error sin depender de un umbral y, a diferencia del ROC-AUC, es sensible al
+desempeño en la clase minoritaria \cite{saito2015}. Como métricas secundarias se reportan ROC-AUC, F1 macro, y
+precisión y exhaustividad de spam con el umbral elegido en validación.
+
+\textbf{Protocolo.} Cada modelo se entrena con cinco semillas (0--4), que cambian la inicialización y el orden de
+los lotes; se reporta media $\pm$ desviación estándar. Para la diferencia principal se calcula además un intervalo
+de confianza bootstrap al 95\,\% (2\,000 remuestreos del conjunto de prueba) de la diferencia entre el PR-AUC medio
+de la BiGRU y el de la línea base. Las ablaciones se evalúan en \emph{validación}, para no reutilizar la prueba.
+Hardware: CPU Intel Xeon de 2 núcleos a 2.1\,GHz, sin GPU; PyTorch \cite{paszke2019} y scikit-learn
+\cite{pedregosa2011}. Todo el experimento (ajuste, tabla principal y ablaciones) se ejecuta en menos de una hora.
+
+%=====================================================================
+\section{Resultados y discusión}
+\label{sec:resultados}
+\textbf{Comparación principal.} La Tabla~\ref{tab:principal} muestra los resultados en prueba. La BiGRU supera a la
+línea base en PR-AUC por 0.004 en promedio, pero la diferencia es del mismo tamaño que la desviación estándar
+entre semillas (0.004) y en una de las cinco semillas la línea base fue mejor. El intervalo bootstrap de la
+diferencia es [$-0.007$, $0.016$] e incluye el cero. La hipótesis de una mejora de al menos 0.01 \emph{no se
+confirma}. Donde sí hay una diferencia práctica es en el punto de operación: con el umbral elegido en validación,
+la BiGRU detecta más spam (exhaustividad $0.94$ contra $0.91$) a costa de algo de precisión ($0.96$ contra $0.98$).
+La línea base es determinista, por lo que su desviación es cero; entrena en 0.15\,s contra 54\,s de la BiGRU y
+tiene nueve veces menos parámetros. La Fig.~\ref{fig:curvas} muestra que la pérdida de entrenamiento llega casi a cero y la de
+validación sube con claridad a partir de la décima época, mientras el PR-AUC de validación se mantiene cerca de
+0.98: la red sobreajusta la calibración de sus probabilidades más que el ordenamiento de los mensajes, lo que
+justifica parar por PR-AUC y explica la inestabilidad del umbral.
+
+\begin{table}[t]
+\centering
+\caption{Resultados en el conjunto de prueba (774 mensajes, 96 spam). Media $\pm$ desviación estándar sobre cinco
+semillas. Prec.\ y Exh.\ se refieren a la clase spam. Tiempo de entrenamiento en segundos (CPU).}
+\label{tab:principal}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrcccccr}
+\toprule
+Modelo & Parám. & PR-AUC & ROC-AUC & F1 macro & Prec. & Exh. & $t$ (s) \\
+\midrule
+\tabla{tablas/principal.tex}
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\textwidth]{figuras/curvas_aprendizaje.pdf}
+\caption{Curvas de aprendizaje de la BiGRU (semilla 0). La línea punteada marca la época con mejor PR-AUC de
+validación, que es la que se conserva.}
+\label{fig:curvas}
+\end{figure}
+
+\textbf{Ablación 1: arquitectura.} La Tabla~\ref{tab:ablaciones} (izquierda) compara, en validación y con los
+mismos hiperparámetros, la BiGRU con una GRU unidireccional y con un modelo sin recurrencia que promedia los
+\emph{embeddings} del mensaje \cite{joulin2017}. Quitar la recurrencia reduce el PR-AUC en 0.021, una caída tres
+veces mayor que la desviación entre semillas: el orden de las palabras sí aporta información cuando las
+representaciones se aprenden desde cero. En cambio, la bidireccionalidad no cambia el PR-AUC (diferencia de
+0.001, muy inferior a la variabilidad) y duplica el tiempo de entrenamiento; sólo mejora el F1 macro en 0.007.
+Nótese que el PR-AUC medio de la BiGRU en validación (0.976) es menor que el de la semilla 0 usada en la
+selección (0.984), un efecto esperado de elegir la mejor configuración con una sola semilla.
+
+\textbf{Ablación 2: tamaño de los datos.} La Fig.~\ref{fig:tamano} entrena ambos modelos con 10, 25, 50 y
+100\,\% del conjunto de entrenamiento (submuestreo estratificado fijo). La línea base es mejor en validación en
+todos los tamaños, pero la brecha se reduce de 0.021 con 361 mensajes a 0.009 con 3\,611, y la curva de la BiGRU
+no se ha aplanado. Esto es coherente con que la red necesite más datos para aprender sus representaciones, y
+explica por qué con este corpus no se separa con claridad de la línea base. Que en validación gane la línea base y
+en prueba la BiGRU refuerza que la diferencia entre ambas no es distinguible del ruido de muestreo.
+
+\textbf{Experimento de fuga.} Para medir el efecto de los duplicados, se repitió la partición \emph{sin}
+deduplicar: 86 de los 836 mensajes de validación tienen un texto idéntico en entrenamiento. Ambos modelos
+clasifican esos 86 mensajes sin un solo error (Tabla~\ref{tab:ablaciones}, derecha), por lo que la métrica sobre
+la validación completa es optimista: 0.008 puntos de PR-AUC para la línea base y 0.004 para la BiGRU respecto del
+subconjunto no visto. El efecto es moderado en este corpus, pero es del mismo orden que la diferencia entre los
+modelos, lo que bastaría para cambiar la conclusión de una comparación.
+
+\begin{table}[t]
+\centering
+\caption{Ablaciones en validación (media $\pm$ DE, cinco semillas). Izquierda: arquitectura. Derecha: PR-AUC con
+una partición sin deduplicar, sobre toda la validación o sólo sobre los textos vistos o no vistos en
+entrenamiento.}
+\label{tab:ablaciones}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrccr}
+\toprule
+Variante & Parám. & PR-AUC & F1 macro & $t$ (s)\\
+\midrule
+\tabla{tablas/ablacion_arquitectura.tex}
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}{lrcc}
+\toprule
+Evaluación & $n$ & TF-IDF + RL & BiGRU\\
+\midrule
+\tabla{tablas/fuga.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{figuras/tamano_datos.pdf}
+\caption{PR-AUC de validación según el número de mensajes de entrenamiento (escala logarítmica). Barras: desviación
+estándar sobre cinco semillas; la línea base es determinista.}
+\label{fig:tamano}
+\end{figure}
+
+\textbf{Análisis de errores.} Con la semilla 0, la BiGRU comete 2 falsos positivos y 7 falsos negativos en prueba,
+y la línea base 2 y 9 (Fig.~\ref{fig:errores}). Sólo 3 mensajes son errores de ambos modelos, mientras que 6 son
+errores exclusivos de la BiGRU y 8 de la línea base, lo que indica que los modelos son complementarios. Los spam
+que la BiGRU no detecta son mensajes cortos o con palabras poco frecuentes que quedan fuera de su vocabulario
+(p.\,ej., un mensaje de 5 palabras que ofrece tonos navideños) o que imitan una conversación personal, como uno
+que pide devolver una llamada a un número móvil; la línea base sí los detecta gracias a bigramas raros que la red
+reduce a \texttt{<unk>}. A la inversa, la BiGRU acierta en mensajes de servicios de contenido para adultos y de
+cobro por minuto que la línea base deja pasar, porque reconoce la secuencia ``\texttt{call ... <num>}'' aunque
+las palabras específicas no aparezcan en entrenamiento. Al menos un mensaje etiquetado como spam es en realidad
+la queja de un usuario sobre una factura, lo que sugiere ruido en las etiquetas. Los falsos positivos de la
+BiGRU son mensajes legítimos con tono promocional, como cadenas de buenos deseos.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.58\textwidth]{figuras/matrices_confusion.pdf}\hfill
+\includegraphics[width=0.36\textwidth]{figuras/curva_pr_prueba.pdf}
+\caption{Izquierda: matrices de confusión en prueba (semilla 0, umbral de validación). Derecha: curvas
+precisión-exhaustividad en prueba.}
+\label{fig:errores}
+\end{figure}
+
+\textbf{Limitaciones y amenazas a la validez.} (i) El corpus es pequeño, de 2011 y en inglés del Reino Unido y
+Singapur; el spam actual (enlaces acortados, \emph{smishing} bancario, español) puede no parecerse y los
+resultados no deben generalizarse a México sin datos locales. (ii) Con 96 spam en prueba, cada mensaje equivale a
+un punto porcentual de exhaustividad, por lo que las diferencias pequeñas no son concluyentes. (iii) Los
+hiperparámetros se eligieron con una sola semilla y la rejilla de la BiGRU fue más amplia que la de la línea base,
+lo que, si acaso, favorece a la red. (iv) La deduplicación es exacta tras normalizar; quedan mensajes casi
+idénticos (plantillas con distinto número) que pueden repartirse entre particiones. (v) El umbral elegido en
+validación varía mucho entre semillas (de 0.33 a 0.89), así que la precisión y la exhaustividad son menos estables
+que el PR-AUC.
+
+\textbf{Implicaciones éticas.} El corpus es público y de uso libre para investigación, pero contiene mensajes
+personales de voluntarios; no se intentó reidentificar a nadie. Un falso positivo puede ocultar un mensaje
+importante para el usuario, por lo que en un despliegue convendría apartar el spam en una carpeta en lugar de
+borrarlo y permitir que el usuario corrija la decisión. Un filtro entrenado con inglés británico podría
+penalizar formas de escribir de otros grupos (abreviaturas, dialectos), y el contenido de los SMS es sensible:
+un filtro en el operador implica leer mensajes privados, lo que exige consentimiento y procesamiento local.
+
+%=====================================================================
+\section{Conclusiones y trabajo futuro}
+La respuesta a la pregunta planteada es negativa: con unos 3\,600 mensajes de entrenamiento, una GRU
+bidireccional no mejora el PR-AUC de una línea base TF-IDF\,+\,regresión logística en más de lo que varía entre
+semillas, aunque sí ofrece mayor exhaustividad de spam con el umbral elegido en validación. Las
+ablaciones indican que lo que aporta la red es modelar el orden de las palabras (sin recurrencia el PR-AUC cae
+0.021), no la bidireccionalidad, y que la brecha con la línea base se cierra al aumentar los datos, por lo que la
+ventaja de la red podría aparecer con un corpus mayor.
+También se mostró que no deduplicar el corpus infla las métricas, un error presente en la forma habitual de usar
+este conjunto. Como trabajo futuro concreto se propone: (1) combinar ambos modelos promediando sus
+probabilidades, dado que sus errores son mayormente disjuntos; (2) sustituir el vocabulario de palabras por
+subpalabras o caracteres para reducir los tokens desconocidos; (3) ajustar un modelo preentrenado pequeño
+(p.\,ej., DistilBERT) con el mismo protocolo; y (4) construir un conjunto de SMS en español de México para medir
+la transferencia a la población que interesa.
+
+\bibliographystyle{splncs04}
+\bibliography{referencias}
+
+\noindent\textbf{Código:} \url{https://github.com/Fanny0504/sms-spam-gru}
+\end{document}
