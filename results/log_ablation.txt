@@ -1,0 +1,103 @@
+
+########## ablation ##########
+{'model': 'bigru', 'seed': 0, 'n_params': 336833, 'train_time_s': 63.2286, 'thr': 0.33, 'pr_auc': 0.9839, 'roc_auc': 0.9963, 'f1_macro': 0.9791, 'precision_spam': 0.9787, 'recall_spam': 0.9485}
+{'model': 'bigru', 'seed': 1, 'n_params': 336833, 'train_time_s': 67.3671, 'thr': 0.89, 'pr_auc': 0.9649, 'roc_auc': 0.9858, 'f1_macro': 0.9665, 'precision_spam': 0.9778, 'recall_spam': 0.9072}
+{'model': 'bigru', 'seed': 2, 'n_params': 336833, 'train_time_s': 62.5862, 'thr': 0.75, 'pr_auc': 0.9755, 'roc_auc': 0.9898, 'f1_macro': 0.9674, 'precision_spam': 0.9479, 'recall_spam': 0.9381}
+{'model': 'bigru', 'seed': 3, 'n_params': 336833, 'train_time_s': 63.8233, 'thr': 0.41, 'pr_auc': 0.9774, 'roc_auc': 0.9931, 'f1_macro': 0.968, 'precision_spam': 0.93, 'recall_spam': 0.9588}
+{'model': 'bigru', 'seed': 4, 'n_params': 336833, 'train_time_s': 43.5347, 'thr': 0.89, 'pr_auc': 0.9779, 'roc_auc': 0.9938, 'f1_macro': 0.9705, 'precision_spam': 0.9485, 'recall_spam': 0.9485}
+{'model': 'gru', 'seed': 0, 'n_params': 262081, 'train_time_s': 16.8604, 'thr': 0.93, 'pr_auc': 0.9722, 'roc_auc': 0.9929, 'f1_macro': 0.9595, 'precision_spam': 0.9109, 'recall_spam': 0.9485}
+{'model': 'gru', 'seed': 1, 'n_params': 262081, 'train_time_s': 29.8346, 'thr': 0.81, 'pr_auc': 0.9663, 'roc_auc': 0.9897, 'f1_macro': 0.9615, 'precision_spam': 0.9375, 'recall_spam': 0.9278}
+{'model': 'gru', 'seed': 2, 'n_params': 262081, 'train_time_s': 26.6871, 'thr': 0.91, 'pr_auc': 0.9735, 'roc_auc': 0.9937, 'f1_macro': 0.9605, 'precision_spam': 0.9667, 'recall_spam': 0.8969}
+{'model': 'gru', 'seed': 3, 'n_params': 262081, 'train_time_s': 22.9832, 'thr': 0.93, 'pr_auc': 0.9793, 'roc_auc': 0.995, 'f1_macro': 0.9598, 'precision_spam': 0.9029, 'recall_spam': 0.9588}
+{'model': 'gru', 'seed': 4, 'n_params': 262081, 'train_time_s': 36.9395, 'thr': 0.93, 'pr_auc': 0.9825, 'roc_auc': 0.9962, 'f1_macro': 0.9731, 'precision_spam': 0.9681, 'recall_spam': 0.9381}
+{'model': 'meanemb', 'seed': 0, 'n_params': 187393, 'train_time_s': 1.5305, 'thr': 0.84, 'pr_auc': 0.9543, 'roc_auc': 0.9914, 'f1_macro': 0.9544, 'precision_spam': 0.9556, 'recall_spam': 0.8866}
+{'model': 'meanemb', 'seed': 1, 'n_params': 187393, 'train_time_s': 1.83, 'thr': 0.72, 'pr_auc': 0.9559, 'roc_auc': 0.9899, 'f1_macro': 0.9529, 'precision_spam': 0.9175, 'recall_spam': 0.9175}
+{'model': 'meanemb', 'seed': 2, 'n_params': 187393, 'train_time_s': 1.2092, 'thr': 0.6, 'pr_auc': 0.9524, 'roc_auc': 0.9901, 'f1_macro': 0.9506, 'precision_spam': 0.9, 'recall_spam': 0.9278}
+{'model': 'meanemb', 'seed': 3, 'n_params': 187393, 'train_time_s': 2.1951, 'thr': 0.82, 'pr_auc': 0.9501, 'roc_auc': 0.9907, 'f1_macro': 0.9612, 'precision_spam': 0.9468, 'recall_spam': 0.9175}
+{'model': 'meanemb', 'seed': 4, 'n_params': 187393, 'train_time_s': 1.2447, 'thr': 0.85, 'pr_auc': 0.9638, 'roc_auc': 0.9925, 'f1_macro': 0.9516, 'precision_spam': 0.9451, 'recall_spam': 0.8866}
+model                     bigru          gru      meanemb
+pr_auc                   0.9759       0.9748       0.9553
+roc_auc                  0.9918       0.9935       0.9909
+f1_macro                 0.9703       0.9629       0.9541
+precision_spam           0.9566       0.9372       0.9330
+recall_spam              0.9402       0.9340       0.9072
+train_time_s            60.1080      26.6610       1.6019
+n_params            336833.0000  262081.0000  187393.0000
+pr_auc_std               0.0069       0.0063       0.0052
+roc_auc_std              0.0041       0.0025       0.0010
+f1_macro_std             0.0051       0.0058       0.0042
+precision_spam_std       0.0211       0.0304       0.0233
+recall_spam_std          0.0198       0.0237       0.0193
+train_time_s_std         9.4479       7.5050       0.4156
+n_params_std             0.0000       0.0000       0.0000
+{'model': 'tfidf_lr', 'seed': 0, 'n_params': 5959, 'train_time_s': 0.0289, 'thr': 0.24, 'pr_auc': 0.9521, 'roc_auc': 0.9886, 'f1_macro': 0.9421, 'precision_spam': 0.8812, 'recall_spam': 0.9175}
+{'model': 'tfidf_lr', 'seed': 1, 'n_params': 5959, 'train_time_s': 0.0205, 'thr': 0.24, 'pr_auc': 0.9521, 'roc_auc': 0.9886, 'f1_macro': 0.9421, 'precision_spam': 0.8812, 'recall_spam': 0.9175}
+{'model': 'tfidf_lr', 'seed': 2, 'n_params': 5959, 'train_time_s': 0.0208, 'thr': 0.24, 'pr_auc': 0.9521, 'roc_auc': 0.9886, 'f1_macro': 0.9421, 'precision_spam': 0.8812, 'recall_spam': 0.9175}
+{'model': 'tfidf_lr', 'seed': 3, 'n_params': 5959, 'train_time_s': 0.0207, 'thr': 0.24, 'pr_auc': 0.9521, 'roc_auc': 0.9886, 'f1_macro': 0.9421, 'precision_spam': 0.8812, 'recall_spam': 0.9175}
+{'model': 'tfidf_lr', 'seed': 4, 'n_params': 5959, 'train_time_s': 0.0212, 'thr': 0.24, 'pr_auc': 0.9521, 'roc_auc': 0.9886, 'f1_macro': 0.9421, 'precision_spam': 0.8812, 'recall_spam': 0.9175}
+{'model': 'bigru', 'seed': 0, 'n_params': 189569, 'train_time_s': 5.8973, 'thr': 0.91, 'pr_auc': 0.9189, 'roc_auc': 0.9769, 'f1_macro': 0.928, 'precision_spam': 0.8925, 'recall_spam': 0.8557}
+{'model': 'bigru', 'seed': 1, 'n_params': 189569, 'train_time_s': 11.5557, 'thr': 0.5, 'pr_auc': 0.9346, 'roc_auc': 0.9807, 'f1_macro': 0.9319, 'precision_spam': 0.8854, 'recall_spam': 0.8763}
+{'model': 'bigru', 'seed': 2, 'n_params': 189569, 'train_time_s': 8.0675, 'thr': 0.76, 'pr_auc': 0.9274, 'roc_auc': 0.9793, 'f1_macro': 0.9091, 'precision_spam': 0.8367, 'recall_spam': 0.8454}
+{'model': 'bigru', 'seed': 3, 'n_params': 189569, 'train_time_s': 11.1887, 'thr': 0.64, 'pr_auc': 0.9389, 'roc_auc': 0.9822, 'f1_macro': 0.9297, 'precision_spam': 0.8333, 'recall_spam': 0.9278}
+{'model': 'bigru', 'seed': 4, 'n_params': 189569, 'train_time_s': 8.1654, 'thr': 0.94, 'pr_auc': 0.9345, 'roc_auc': 0.9746, 'f1_macro': 0.9213, 'precision_spam': 0.8901, 'recall_spam': 0.8351}
+{'model': 'tfidf_lr', 'seed': 0, 'n_params': 12578, 'train_time_s': 0.0345, 'thr': 0.42, 'pr_auc': 0.9717, 'roc_auc': 0.9943, 'f1_macro': 0.9492, 'precision_spam': 0.9255, 'recall_spam': 0.8969}
+{'model': 'tfidf_lr', 'seed': 1, 'n_params': 12578, 'train_time_s': 0.0332, 'thr': 0.42, 'pr_auc': 0.9717, 'roc_auc': 0.9943, 'f1_macro': 0.9492, 'precision_spam': 0.9255, 'recall_spam': 0.8969}
+{'model': 'tfidf_lr', 'seed': 2, 'n_params': 12578, 'train_time_s': 0.043, 'thr': 0.42, 'pr_auc': 0.9717, 'roc_auc': 0.9943, 'f1_macro': 0.9492, 'precision_spam': 0.9255, 'recall_spam': 0.8969}
+{'model': 'tfidf_lr', 'seed': 3, 'n_params': 12578, 'train_time_s': 0.0415, 'thr': 0.42, 'pr_auc': 0.9717, 'roc_auc': 0.9943, 'f1_macro': 0.9492, 'precision_spam': 0.9255, 'recall_spam': 0.8969}
+{'model': 'tfidf_lr', 'seed': 4, 'n_params': 12578, 'train_time_s': 0.0422, 'thr': 0.42, 'pr_auc': 0.9717, 'roc_auc': 0.9943, 'f1_macro': 0.9492, 'precision_spam': 0.9255, 'recall_spam': 0.8969}
+{'model': 'bigru', 'seed': 0, 'n_params': 226305, 'train_time_s': 18.0851, 'thr': 0.82, 'pr_auc': 0.9539, 'roc_auc': 0.9833, 'f1_macro': 0.9511, 'precision_spam': 0.9551, 'recall_spam': 0.8763}
+{'model': 'bigru', 'seed': 1, 'n_params': 226305, 'train_time_s': 19.1452, 'thr': 0.57, 'pr_auc': 0.9578, 'roc_auc': 0.9905, 'f1_macro': 0.9483, 'precision_spam': 0.9444, 'recall_spam': 0.8763}
+{'model': 'bigru', 'seed': 2, 'n_params': 226305, 'train_time_s': 16.4527, 'thr': 0.95, 'pr_auc': 0.9355, 'roc_auc': 0.9811, 'f1_macro': 0.9328, 'precision_spam': 0.9213, 'recall_spam': 0.8454}
+{'model': 'bigru', 'seed': 3, 'n_params': 226305, 'train_time_s': 17.0277, 'thr': 0.42, 'pr_auc': 0.9509, 'roc_auc': 0.9824, 'f1_macro': 0.9421, 'precision_spam': 0.8812, 'recall_spam': 0.9175}
+{'model': 'bigru', 'seed': 4, 'n_params': 226305, 'train_time_s': 24.248, 'thr': 0.84, 'pr_auc': 0.9594, 'roc_auc': 0.9882, 'f1_macro': 0.9443, 'precision_spam': 0.898, 'recall_spam': 0.9072}
+{'model': 'tfidf_lr', 'seed': 0, 'n_params': 22370, 'train_time_s': 0.0777, 'thr': 0.56, 'pr_auc': 0.9799, 'roc_auc': 0.9959, 'f1_macro': 0.9669, 'precision_spam': 0.9674, 'recall_spam': 0.9175}
+{'model': 'tfidf_lr', 'seed': 1, 'n_params': 22370, 'train_time_s': 0.0828, 'thr': 0.56, 'pr_auc': 0.9799, 'roc_auc': 0.9959, 'f1_macro': 0.9669, 'precision_spam': 0.9674, 'recall_spam': 0.9175}
+{'model': 'tfidf_lr', 'seed': 2, 'n_params': 22370, 'train_time_s': 0.0863, 'thr': 0.56, 'pr_auc': 0.9799, 'roc_auc': 0.9959, 'f1_macro': 0.9669, 'precision_spam': 0.9674, 'recall_spam': 0.9175}
+{'model': 'tfidf_lr', 'seed': 3, 'n_params': 22370, 'train_time_s': 0.0847, 'thr': 0.56, 'pr_auc': 0.9799, 'roc_auc': 0.9959, 'f1_macro': 0.9669, 'precision_spam': 0.9674, 'recall_spam': 0.9175}
+{'model': 'tfidf_lr', 'seed': 4, 'n_params': 22370, 'train_time_s': 0.0824, 'thr': 0.56, 'pr_auc': 0.9799, 'roc_auc': 0.9959, 'f1_macro': 0.9669, 'precision_spam': 0.9674, 'recall_spam': 0.9175}
+{'model': 'bigru', 'seed': 0, 'n_params': 269697, 'train_time_s': 15.9314, 'thr': 0.94, 'pr_auc': 0.9538, 'roc_auc': 0.9865, 'f1_macro': 0.9427, 'precision_spam': 0.9239, 'recall_spam': 0.8763}
+{'model': 'bigru', 'seed': 1, 'n_params': 269697, 'train_time_s': 37.3188, 'thr': 0.72, 'pr_auc': 0.9625, 'roc_auc': 0.9849, 'f1_macro': 0.9595, 'precision_spam': 0.9109, 'recall_spam': 0.9485}
+{'model': 'bigru', 'seed': 2, 'n_params': 269697, 'train_time_s': 34.4945, 'thr': 0.31, 'pr_auc': 0.9659, 'roc_auc': 0.9892, 'f1_macro': 0.9643, 'precision_spam': 0.9474, 'recall_spam': 0.9278}
+{'model': 'bigru', 'seed': 3, 'n_params': 269697, 'train_time_s': 32.5111, 'thr': 0.39, 'pr_auc': 0.9587, 'roc_auc': 0.9855, 'f1_macro': 0.9587, 'precision_spam': 0.9278, 'recall_spam': 0.9278}
+{'model': 'bigru', 'seed': 4, 'n_params': 269697, 'train_time_s': 28.9667, 'thr': 0.86, 'pr_auc': 0.9611, 'roc_auc': 0.9865, 'f1_macro': 0.9672, 'precision_spam': 0.9574, 'recall_spam': 0.9278}
+{'model': 'tfidf_lr', 'seed': 0, 'n_params': 38328, 'train_time_s': 0.1237, 'thr': 0.72, 'pr_auc': 0.9846, 'roc_auc': 0.9972, 'f1_macro': 0.9758, 'precision_spam': 0.989, 'recall_spam': 0.9278}
+{'model': 'tfidf_lr', 'seed': 1, 'n_params': 38328, 'train_time_s': 0.3335, 'thr': 0.72, 'pr_auc': 0.9846, 'roc_auc': 0.9972, 'f1_macro': 0.9758, 'precision_spam': 0.989, 'recall_spam': 0.9278}
+{'model': 'tfidf_lr', 'seed': 2, 'n_params': 38328, 'train_time_s': 0.1595, 'thr': 0.72, 'pr_auc': 0.9846, 'roc_auc': 0.9972, 'f1_macro': 0.9758, 'precision_spam': 0.989, 'recall_spam': 0.9278}
+{'model': 'tfidf_lr', 'seed': 3, 'n_params': 38328, 'train_time_s': 0.1578, 'thr': 0.72, 'pr_auc': 0.9846, 'roc_auc': 0.9972, 'f1_macro': 0.9758, 'precision_spam': 0.989, 'recall_spam': 0.9278}
+{'model': 'tfidf_lr', 'seed': 4, 'n_params': 38328, 'train_time_s': 0.1554, 'thr': 0.72, 'pr_auc': 0.9846, 'roc_auc': 0.9972, 'f1_macro': 0.9758, 'precision_spam': 0.989, 'recall_spam': 0.9278}
+{'model': 'bigru', 'seed': 0, 'n_params': 336833, 'train_time_s': 63.2707, 'thr': 0.33, 'pr_auc': 0.9839, 'roc_auc': 0.9963, 'f1_macro': 0.9791, 'precision_spam': 0.9787, 'recall_spam': 0.9485}
+{'model': 'bigru', 'seed': 1, 'n_params': 336833, 'train_time_s': 45.8286, 'thr': 0.89, 'pr_auc': 0.9649, 'roc_auc': 0.9858, 'f1_macro': 0.9665, 'precision_spam': 0.9778, 'recall_spam': 0.9072}
+{'model': 'bigru', 'seed': 2, 'n_params': 336833, 'train_time_s': 62.352, 'thr': 0.75, 'pr_auc': 0.9755, 'roc_auc': 0.9898, 'f1_macro': 0.9674, 'precision_spam': 0.9479, 'recall_spam': 0.9381}
+{'model': 'bigru', 'seed': 3, 'n_params': 336833, 'train_time_s': 63.4558, 'thr': 0.41, 'pr_auc': 0.9774, 'roc_auc': 0.9931, 'f1_macro': 0.968, 'precision_spam': 0.93, 'recall_spam': 0.9588}
+{'model': 'bigru', 'seed': 4, 'n_params': 336833, 'train_time_s': 42.1774, 'thr': 0.89, 'pr_auc': 0.9779, 'roc_auc': 0.9938, 'f1_macro': 0.9705, 'precision_spam': 0.9485, 'recall_spam': 0.9485}
+               pr_auc  roc_auc  ...  train_time_s_std  n_params_std
+model    frac                   ...                                
+bigru    0.10  0.9309   0.9788  ...            2.3723           0.0
+         0.25  0.9515   0.9851  ...            3.1136           0.0
+         0.50  0.9604   0.9865  ...            8.3508           0.0
+         1.00  0.9759   0.9918  ...           10.5074           0.0
+tfidf_lr 0.10  0.9521   0.9886  ...            0.0036           0.0
+         0.25  0.9717   0.9943  ...            0.0047           0.0
+         0.50  0.9799   0.9959  ...            0.0032           0.0
+         1.00  0.9846   0.9972  ...            0.0838           0.0
+
+[8 rows x 14 columns]
+{'model': 'tfidf_lr', 'seed': 0, 'n_params': 39114, 'train_time_s': 0.2342, 'thr': 0.27, 'pr_auc': 0.9822, 'roc_auc': 0.9933, 'f1_macro': 0.9742, 'precision_spam': 0.9554, 'recall_spam': 0.9554}
+{'model': 'tfidf_lr', 'seed': 1, 'n_params': 39114, 'train_time_s': 0.1729, 'thr': 0.27, 'pr_auc': 0.9822, 'roc_auc': 0.9933, 'f1_macro': 0.9742, 'precision_spam': 0.9554, 'recall_spam': 0.9554}
+{'model': 'tfidf_lr', 'seed': 2, 'n_params': 39114, 'train_time_s': 0.1737, 'thr': 0.27, 'pr_auc': 0.9822, 'roc_auc': 0.9933, 'f1_macro': 0.9742, 'precision_spam': 0.9554, 'recall_spam': 0.9554}
+{'model': 'tfidf_lr', 'seed': 3, 'n_params': 39114, 'train_time_s': 0.1983, 'thr': 0.27, 'pr_auc': 0.9822, 'roc_auc': 0.9933, 'f1_macro': 0.9742, 'precision_spam': 0.9554, 'recall_spam': 0.9554}
+{'model': 'tfidf_lr', 'seed': 4, 'n_params': 39114, 'train_time_s': 0.1386, 'thr': 0.27, 'pr_auc': 0.9822, 'roc_auc': 0.9933, 'f1_macro': 0.9742, 'precision_spam': 0.9554, 'recall_spam': 0.9554}
+{'model': 'bigru', 'seed': 0, 'n_params': 348097, 'train_time_s': 43.0879, 'thr': 0.79, 'pr_auc': 0.9922, 'roc_auc': 0.998, 'f1_macro': 0.9844, 'precision_spam': 0.9818, 'recall_spam': 0.9643}
+{'model': 'bigru', 'seed': 1, 'n_params': 348097, 'train_time_s': 42.526, 'thr': 0.53, 'pr_auc': 0.9899, 'roc_auc': 0.9977, 'f1_macro': 0.9819, 'precision_spam': 0.973, 'recall_spam': 0.9643}
+{'model': 'bigru', 'seed': 2, 'n_params': 348097, 'train_time_s': 54.4151, 'thr': 0.93, 'pr_auc': 0.9851, 'roc_auc': 0.9949, 'f1_macro': 0.9869, 'precision_spam': 1.0, 'recall_spam': 0.9554}
+{'model': 'bigru', 'seed': 3, 'n_params': 348097, 'train_time_s': 40.9227, 'thr': 0.61, 'pr_auc': 0.9843, 'roc_auc': 0.995, 'f1_macro': 0.987, 'precision_spam': 0.9908, 'recall_spam': 0.9643}
+{'model': 'bigru', 'seed': 4, 'n_params': 348097, 'train_time_s': 79.9566, 'thr': 0.71, 'pr_auc': 0.9908, 'roc_auc': 0.9972, 'f1_macro': 0.987, 'precision_spam': 0.9908, 'recall_spam': 0.9643}
+                                 n       pr_auc         f1_macro        
+                              mean  std    mean     std     mean     std
+model    eval                                                           
+bigru    val_completa        836.0  0.0  0.9885  0.0035   0.9854  0.0023
+         val_solo_no_vistos  750.0  0.0  0.9840  0.0048   0.9817  0.0028
+         val_solo_repetidos   86.0  0.0  1.0000  0.0000   1.0000  0.0000
+tfidf_lr val_completa        836.0  0.0  0.9822  0.0000   0.9742  0.0000
+         val_solo_no_vistos  750.0  0.0  0.9741  0.0000   0.9678  0.0000
+         val_solo_repetidos   86.0  0.0  1.0000  0.0000   1.0000  0.0000

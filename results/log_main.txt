@@ -1,0 +1,29 @@
+
+########## main ##########
+{'model': 'tfidf_lr', 'seed': 0, 'n_params': 38328, 'train_time_s': 0.1503, 'thr': 0.72, 'pr_auc': 0.9825, 'roc_auc': 0.9934, 'f1_macro': 0.9662, 'precision_spam': 0.9775, 'recall_spam': 0.9062}
+{'model': 'tfidf_lr', 'seed': 1, 'n_params': 38328, 'train_time_s': 0.1996, 'thr': 0.72, 'pr_auc': 0.9825, 'roc_auc': 0.9934, 'f1_macro': 0.9662, 'precision_spam': 0.9775, 'recall_spam': 0.9062}
+{'model': 'tfidf_lr', 'seed': 2, 'n_params': 38328, 'train_time_s': 0.1727, 'thr': 0.72, 'pr_auc': 0.9825, 'roc_auc': 0.9934, 'f1_macro': 0.9662, 'precision_spam': 0.9775, 'recall_spam': 0.9062}
+{'model': 'tfidf_lr', 'seed': 3, 'n_params': 38328, 'train_time_s': 0.1206, 'thr': 0.72, 'pr_auc': 0.9825, 'roc_auc': 0.9934, 'f1_macro': 0.9662, 'precision_spam': 0.9775, 'recall_spam': 0.9062}
+{'model': 'tfidf_lr', 'seed': 4, 'n_params': 38328, 'train_time_s': 0.124, 'thr': 0.72, 'pr_auc': 0.9825, 'roc_auc': 0.9934, 'f1_macro': 0.9662, 'precision_spam': 0.9775, 'recall_spam': 0.9062}
+{'model': 'bigru', 'seed': 0, 'n_params': 336833, 'train_time_s': 63.0234, 'thr': 0.33, 'pr_auc': 0.9866, 'roc_auc': 0.9953, 'f1_macro': 0.9726, 'precision_spam': 0.978, 'recall_spam': 0.9271}
+{'model': 'bigru', 'seed': 1, 'n_params': 336833, 'train_time_s': 45.4417, 'thr': 0.89, 'pr_auc': 0.9893, 'roc_auc': 0.9982, 'f1_macro': 0.9726, 'precision_spam': 0.978, 'recall_spam': 0.9271}
+{'model': 'bigru', 'seed': 2, 'n_params': 336833, 'train_time_s': 60.6292, 'thr': 0.75, 'pr_auc': 0.9874, 'roc_auc': 0.9971, 'f1_macro': 0.9793, 'precision_spam': 0.9588, 'recall_spam': 0.9688}
+{'model': 'bigru', 'seed': 3, 'n_params': 336833, 'train_time_s': 60.631, 'thr': 0.41, 'pr_auc': 0.9898, 'roc_auc': 0.9978, 'f1_macro': 0.9705, 'precision_spam': 0.9388, 'recall_spam': 0.9583}
+{'model': 'bigru', 'seed': 4, 'n_params': 336833, 'train_time_s': 41.1696, 'thr': 0.89, 'pr_auc': 0.9794, 'roc_auc': 0.9951, 'f1_macro': 0.9669, 'precision_spam': 0.957, 'recall_spam': 0.9271}
+
+=== TABLA PRINCIPAL (prueba, media y DE sobre 5 semillas) ===
+ model                     bigru    tfidf_lr
+pr_auc                   0.9865      0.9825
+roc_auc                  0.9967      0.9934
+f1_macro                 0.9724      0.9662
+precision_spam           0.9621      0.9775
+recall_spam              0.9417      0.9062
+train_time_s            54.1790      0.1534
+n_params            336833.0000  38328.0000
+pr_auc_std               0.0042      0.0000
+roc_auc_std              0.0014      0.0000
+f1_macro_std             0.0045      0.0000
+precision_spam_std       0.0165      0.0000
+recall_spam_std          0.0203      0.0000
+train_time_s_std        10.0877      0.0334
+n_params_std             0.0000      0.0000

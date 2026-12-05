@@ -1,0 +1,10 @@
+{
+  "baseline": {
+    "C": 100.0
+  },
+  "bigru": {
+    "hidden": 128,
+    "dropout": 0.3,
+    "lr": 0.003
+  }
+}

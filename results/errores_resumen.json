@@ -1,0 +1,9 @@
+{
+  "bigru_FP": 2,
+  "bigru_FN": 7,
+  "lr_FP": 2,
+  "lr_FN": 9,
+  "ambos": 3,
+  "solo_bigru": 6,
+  "solo_lr": 8
+}
