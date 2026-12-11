@@ -322,7 +322,10 @@ hiperparámetros se eligieron con una sola semilla y la rejilla de la BiGRU fue 
 lo que, si acaso, favorece a la red. (iv) La deduplicación es exacta tras normalizar; quedan mensajes casi
 idénticos (plantillas con distinto número) que pueden repartirse entre particiones. (v) El umbral elegido en
 validación varía mucho entre semillas (de 0.33 a 0.89), así que la precisión y la exhaustividad son menos estables
-que el PR-AUC.
+que el PR-AUC. (vi) Los resultados de la BiGRU no son idénticos entre máquinas: al
+repetir todo el experimento en Google Colab, el ajuste eligió otra configuración (32 unidades, \emph{dropout} 0.5),
+con PR-AUC de prueba de $0.985 \pm 0.003$ e IC de la diferencia [$-0.007$, $0.014$]; la línea base dio el mismo
+valor y las conclusiones de las ablaciones se mantuvieron.
 
 \textbf{Implicaciones éticas.} El corpus es público y de uso libre para investigación, pero contiene mensajes
 personales de voluntarios; no se intentó reidentificar a nadie. Un falso positivo puede ocultar un mensaje

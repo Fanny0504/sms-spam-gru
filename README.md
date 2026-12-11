@@ -79,4 +79,9 @@ El script descarga una copia idéntica alojada en GitHub y verifica su SHA-256.
 ## Semillas
 
 Partición: 42 (fija). Entrenamiento: 0, 1, 2, 3, 4. `set_seed` fija `random`, `numpy` y `torch` y activa
-algoritmos deterministas. En CPU los resultados se reproducen exactamente; en GPU pueden variar en el último dígito.
+algoritmos deterministas. En la misma máquina y con las mismas versiones los resultados se repiten. En otra máquina
+la línea base (determinista) da exactamente lo mismo, pero la BiGRU puede variar dentro de su desviación entre semillas
+y el ajuste puede elegir otra configuración, porque las 12 quedan prácticamente empatadas. En una réplica en Google
+Colab (PyTorch 2.14, CPU) se eligió 32 unidades y dropout 0.5 en lugar de 128 y 0.3; la BiGRU obtuvo PR-AUC de prueba
+0.985 ± 0.003 (contra 0.987 ± 0.004 aquí), la línea base 0.9825 en ambas, y el IC 95 % de la diferencia fue
+[−0.007, 0.014]: las conclusiones no cambian.
